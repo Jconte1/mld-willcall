@@ -482,10 +482,10 @@ export default function StaffPickupsPage() {
   useEffect(() => {
     setSelectedLocations((previous) => {
       const permitted = previous.filter((id) => accessibleLocations.includes(id));
-      const next = permitted.length ? permitted : canEditAppointments ? accessibleLocations.slice(0, 1) : accessibleLocations;
+      const next = permitted.length ? permitted : (canEditAppointments || isSalesperson) ? accessibleLocations.slice(0, 1) : accessibleLocations;
       return previous.join("|") === next.join("|") ? previous : next;
     });
-  }, [accessibleLocations, canEditAppointments]);
+  }, [accessibleLocations, canEditAppointments, isSalesperson]);
 
   const locationSelectValue = useMemo(() => {
     if (accessibleLocations.length <= 1) return accessibleLocations[0] ?? "";
